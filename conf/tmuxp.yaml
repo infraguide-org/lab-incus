@@ -8,12 +8,12 @@ windows:
     shell_command_before:
       - cd ~/
     panes:
-      - ssh -t compute01.mgmt.lab.nfgd.net sudo su -
-      - ssh -t compute02.mgmt.lab.nfgd.net sudo su -
-      - ssh -t compute03.mgmt.lab.nfgd.net sudo su -
-      - ssh -t compute11.mgmt.lab.nfgd.net sudo su -
-      - ssh -t compute12.mgmt.lab.nfgd.net sudo su -
-      - ssh -t compute13.mgmt.lab.nfgd.net sudo su -
+      - ssh -t incus01.mgmt.lab.nfgd.net sudo su -
+      - ssh -t incus02.mgmt.lab.nfgd.net sudo su -
+      - ssh -t incus03.mgmt.lab.nfgd.net sudo su -
+      - ssh -t incus11.mgmt.lab.nfgd.net sudo su -
+      - ssh -t incus12.mgmt.lab.nfgd.net sudo su -
+      - ssh -t incus13.mgmt.lab.nfgd.net sudo su -
       - ''
       - ''
       - ''
@@ -36,9 +36,12 @@ windows:
     shell_command_before:
       - cd ~/
     panes:
+      - ssh -t router.lab.nfgd.net     sudo su -
       - ssh -t dns.lab.nfgd.net        sudo su -
       - ssh -t proxy.lab.nfgd.net      sudo su -
       - ssh -t recorder.lab.nfgd.net   sudo su -
       - ssh -t registry.lab.nfgd.net   sudo su -
       - ssh -t hypervisor.lab.nfgd.net
+      - ''
+      - ''
       - ''

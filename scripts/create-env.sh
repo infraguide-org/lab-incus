@@ -61,20 +61,24 @@ fi
 # create environment
 
 # vars
-LAB_INFRA_NODES_GR1="dns|proxy|registry"
-LAB_INFRA_NODES_GR2="deployment|recorder"
+LAB_SANDBOX_NODES="router|dns|proxy|registry"
+LAB_BOOTSTRAP_NODES="deployment"
 
 ##############################################################################
 # Infra nodes group1
-print-create-env-commands  | grep -E "name +($LAB_INFRA_NODES_GR1)" | bash -e
+print-create-env-commands  | grep -E "name +($LAB_SANDBOX_NODES)" | bash -e
 
 echo ""
 echo "Waiting for the first group to get prapared"; sleep 120
 echo ""
 ##############################################################################
 # Infra nodes group2
-print-create-env-commands  | grep -E "name +($LAB_INFRA_NODES_GR2)" | bash -e
+print-create-env-commands  | grep -E "name +($LAB_BOOTSTRAP_NODES)" | bash -e
 
 ##############################################################################
 # More nodes
-print-create-env-commands  | grep -v -E "name +($LAB_INFRA_NODES_GR1|$LAB_INFRA_NODES_GR2)" | bash -e
+print-create-env-commands  | grep -v -E "name +($LAB_SANDBOX_NODES|$LAB_BOOTSTRAP_NODES)" | bash -e
+
+##############################################################################
+# SSH Keys
+scp ~/.ssh/id_* deployment:/home/deploy/.ssh/
