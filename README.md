@@ -4,7 +4,7 @@ Build and operate an Incus cluster with system containers and virtual machines
 ## Repository layout
 | Path | Content |
 |---|---|
-| `conf/` | `env.yaml` - network and host layout of the environment, `tmuxp.yaml` - tmux session with a window per host group |
+| `conf/` | `meta.yaml` - the labs this one builds on, `env/` - network and host layout of the environment, `tmuxp/` - tmux session with a window per host group, `user-data/` + `user-data.yaml` - cloud-init of the bare-metal host |
 | `slides/` | slide sources (`src`) |
 
 ## Slides

@@ -1,27 +1,32 @@
 # Source: https://github.com/infraguide-org/lab-incus
 # Copyright (c) 2026 infraguide.org, MIT License
 ---
+# merged with the env files of the dependencies (conf/meta.yaml) by get-config,
+# a value here replaces the one of a dependency
 ##############################################################################
-resolve_conf:
-  nameservers:
-    - 10.14.0.10
-  searchdomains:
-    - lab.nfgd.net
-
-dns_conf: {}
-
-##############################################################################
-network_conf: {}
-
-##############################################################################
-external_network_conf: {}
+dns_conf:
+  entries:
+    infra:
+      deployment.lab.nfgd.net:                   10.14.0.24
 
 ##############################################################################
 server_conf:
+  deployment:
+    domain:      "lab.nfgd.net"
+    ram:         8192
+    cpu:         2
+    id:          24
+    networks:    [management, controlplane, storage0]
+    env:         [external_network_conf]
+    netaddr:     auto
+    disks:       []
+    command:     "curl -sSL --proxy http://proxy.lab.nfgd.net:3128 https://nfgd.net/raw/setup-sandbox/scripts/infra/deployment.sh | bash"
+    airgapped:   soft
+    testinfra:   [default, deployment]
   ############################################################################
   #  incus nodes
   ############################################################################
-  - hostname:    "incus01"
+  incus01:
     domain:      "cp.lab.nfgd.net"
     ram:         4096
     cpu:         2
@@ -32,7 +37,7 @@ server_conf:
       public:
     disks:       []
     airgapped:   true
-  - hostname:    "incus02"
+  incus02:
     domain:      "cp.lab.nfgd.net"
     ram:         4096
     cpu:         2
@@ -43,7 +48,7 @@ server_conf:
       public:
     disks:       ["16:ext4:/var/lib/docker"]
     airgapped:   true
-  - hostname:    "incus03"
+  incus03:
     domain:      "cp.lab.nfgd.net"
     ram:         4096
     cpu:         2
@@ -54,7 +59,7 @@ server_conf:
       public:
     disks:       []
     airgapped:   true
-  - hostname:    "incus11"
+  incus11:
     domain:      "cp.lab.nfgd.net"
     ram:         4096
     cpu:         2
@@ -65,7 +70,7 @@ server_conf:
       public:
     disks:       []
     airgapped:   true
-  - hostname:    "incus12"
+  incus12:
     domain:      "cp.lab.nfgd.net"
     ram:         4096
     cpu:         2
@@ -76,7 +81,7 @@ server_conf:
       public:
     disks:       []
     airgapped:   true
-  - hostname:    "incus13"
+  incus13:
     domain:      "cp.lab.nfgd.net"
     ram:         4096
     cpu:         2
@@ -88,22 +93,21 @@ server_conf:
     disks:       []
     airgapped:   true
   ############################################################################
-  #  ceph
-  #  diabled nodes we do not need
+  #  ceph: nodes of lab-ceph not needed here
   ############################################################################
-  - hostname:    "cephosd05"
+  cephosd05:
     enabled:     false
-  - hostname:    "cephosd06"
+  cephosd06:
     enabled:     false
-  - hostname:    "cephosd11"
+  cephosd11:
     enabled:     false
-  - hostname:    "cephosd12"
+  cephosd12:
     enabled:     false
-  - hostname:    "cephosd13"
+  cephosd13:
     enabled:     false
-  - hostname:    "cephosd14"
+  cephosd14:
     enabled:     false
-  - hostname:    "cephosd15"
+  cephosd15:
     enabled:     false
-  - hostname:    "cephosd16"
+  cephosd16:
     enabled:     false
