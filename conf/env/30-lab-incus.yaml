@@ -4,25 +4,12 @@
 # merged with the env files of the dependencies (conf/meta.yaml) by get-config,
 # a value here replaces the one of a dependency
 ##############################################################################
-dns_conf:
-  entries:
-    infra:
-      deployment.lab.nfgd.net:                   10.14.0.24
-
-##############################################################################
 server_conf:
+  # deployment of setup-sandbox, with more resources
   deployment:
-    domain:      "lab.nfgd.net"
     ram:         8192
     cpu:         2
-    id:          24
-    networks:    [management, controlplane, storage0]
     env:         [external_network_conf]
-    netaddr:     auto
-    disks:       []
-    command:     "curl -sSL --proxy http://proxy.lab.nfgd.net:3128 https://nfgd.net/raw/setup-sandbox/scripts/infra/deployment.sh | bash"
-    airgapped:   soft
-    testinfra:   [default, deployment]
   ############################################################################
   #  incus nodes
   ############################################################################
