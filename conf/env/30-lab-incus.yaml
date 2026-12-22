@@ -5,11 +5,6 @@
 # a value here replaces the one of a dependency
 ##############################################################################
 server_conf:
-  # deployment of setup-sandbox, with more resources
-  deployment:
-    ram:         8192
-    cpu:         2
-    env:         [external_network_conf]
   ############################################################################
   #  incus nodes
   ############################################################################
