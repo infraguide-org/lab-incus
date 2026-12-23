@@ -92,7 +92,7 @@ mermaid.initialize({ startOnLoad: true, theme: 'default' });
 
 ---
 # Incus Network
-[//]: # (TODO: picture of the Incus networks)
+![bg right:50% 90%](assets/incus/env.svg)
 
 ---
 # Environment Network
