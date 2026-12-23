@@ -27,8 +27,6 @@ EOF
 cat > /etc/ceph/ceph.client.compute.keyring <<EOF
 [client.compute]
         key = AQCvB/JpqAKsLRAAJHTMBMMNpIwD9DbOFx4e/g==
-        caps mon = "profile rbd"
-        caps osd = "profile rbd pool=images, profile rbd pool=vms, profile rbd pool=volumes, profile rbd pool=backups"
 EOF
 
 chmod 600 /etc/ceph/ceph.conf
@@ -54,4 +52,22 @@ network:
       openvswitch: {}
 EOF
 chmod 600 /etc/netplan/80-external-networks.yaml
+
+# FIXME: eth1/mgmt is used
+cat >  /etc/netplan/90-uplink-routing.yaml <<EOF
+network:
+  version: 2
+  ethernets:
+    eth1:
+      routes:
+        - to: default
+          via: 10.14.0.1
+          table: 100
+      routing-policy:
+        - from: 172.18.20.0/24
+          table: 100
+          priority: 32767
+EOF
+chmod 600 /etc/netplan/90-uplink-routing.yaml
+
 netplan apply
