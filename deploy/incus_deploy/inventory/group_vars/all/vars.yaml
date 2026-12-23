@@ -1,0 +1,71 @@
+---
+ansible_python_interpreter: auto_silent
+incus_init:
+  network:
+    #
+    # UPLINK network to connect with world outside of the platform
+    #
+    UPLINK:
+      type: bridge
+      config:
+        ipv4.address:    172.18.20.1/24
+        ipv4.ovn.ranges: 172.18.20.64-172.18.20.127
+        ipv4.nat:        true
+        ipv4.dhcp:       false
+        ipv6.address:    none
+        bridge.driver:   openvswitch
+        bridge.mtu:      1500
+      description: "Uplink via infra hosts"
+    #
+    # Just a network to create first workloads in, connected with UPLINK
+    #
+    ovn-test:
+      type: ovn
+      config:
+        network:          UPLINK
+        ipv4.address:     10.10.10.1/24
+        ipv4.nat:         true
+        ipv4.dhcp:        true
+        ipv4.dhcp.ranges: 10.10.10.64-10.10.10.127
+        ipv6.address:     none
+        bridge.mtu:       1442 # NOTE: network backed by VLAN with MTU=1500
+      description: "OVN test network"
+      default: true
+    #
+    # Additional public network can be used to get ips from
+    #
+    public1:
+      type: bridge
+      config:
+        ipv4.dhcp:     false
+        ipv4.address:  none
+        ipv4.nat:      false
+        ipv6.address:  none
+        ipv6.nat:      false
+        dns.mode:      none
+        bridge.mtu:    1500
+        bridge.driver: openvswitch
+        bridge.external_interfaces: pblc1
+      description: "Public1 10.30.0.0/24"
+  storage:
+    vms:
+      driver:            "ceph"
+      description:       "virtual machines"
+      local_config:
+        source:            "vms"
+        ceph.cluster_name: "ceph"
+        ceph.user.name:    "compute"
+      default: true
+incus_ip_address: "{{ansible_cpln0['ipv4']['address']}}:8443"
+incus_name: compute
+incus_release: stable
+incus_roles:
+- cluster
+- ui
+ovn_az_name:     incus_az
+ovn_name:        incus
+ovn_release:     distro
+ovn_ip_address: "{{ansible_dpln0['ipv4']['address']}}"
+ovn_roles:
+- central
+- host

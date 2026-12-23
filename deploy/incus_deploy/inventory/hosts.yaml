@@ -1,0 +1,20 @@
+---
+all:
+  children:
+    az1:
+      hosts:
+        incus01.mgmt.lab.nfgd.net:
+        incus02.mgmt.lab.nfgd.net:
+        incus03.mgmt.lab.nfgd.net:
+    # az2:
+    #   hosts:
+    #     incus11.mgmt.lab.nfgd.net:
+    #     incus12.mgmt.lab.nfgd.net:
+    #     incus13.mgmt.lab.nfgd.net:
+    incus_servers:
+      children:
+        az1:
+        # az2:
+      vars:
+        ansible_become:        true
+        ansible_become_method: sudo
