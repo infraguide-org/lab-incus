@@ -58,7 +58,7 @@ incus_init:
       default: true
 incus_ip_address: "{{ansible_cpln0['ipv4']['address']}}:8443"
 incus_name: compute
-incus_release: stable
+incus_release: distro
 incus_roles:
 - cluster
 - ui

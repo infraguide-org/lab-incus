@@ -1,0 +1,47 @@
+---
+- hosts: incus_servers
+  gather_facts: true
+  tasks:
+    - name: Create apt keyring path
+      ansible.builtin.file:
+        path: /etc/apt/keyrings/
+        mode: "0755"
+        state: directory
+
+    - name: Pre-download Zabbly key through the proxy
+      ansible.builtin.get_url:
+        url: https://pkgs.zabbly.com/key.asc
+        dest: /etc/apt/keyrings/ansible-zabbly.asc
+        mode: "0644"
+      environment:
+        https_proxy: http://proxy.lab.nfgd.net:3128
+
+    - name: Get DPKG architecture
+      ansible.builtin.command: dpkg --print-architecture
+      register: incus_dpkg_architecture
+      changed_when: false
+      check_mode: false
+
+    - name: Add Zabbly package source
+      vars:
+        incus_release: stable
+      ansible.builtin.template:
+        src: ../roles/incus/templates/incus.sources.j2
+        dest: /etc/apt/sources.list.d/ansible-zabbly-incus-{{ incus_release }}.sources
+        mode: "0644"
+      notify: Update apt
+
+  handlers:
+    - name: Update apt
+      ansible.builtin.apt:
+        force_apt_get: true
+        update_cache: true
+        cache_valid_time: 0
+
+
+- hosts: all
+  gather_facts: true
+  roles:
+    - role: system_settings
+    - role: ovn
+    - role: incus
