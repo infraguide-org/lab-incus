@@ -52,9 +52,10 @@ incus_init:
       driver:            "ceph"
       description:       "virtual machines"
       local_config:
-        source:            "vms"
-        ceph.cluster_name: "ceph"
-        ceph.user.name:    "compute"
+        source:               "vms"
+        ceph.cluster_name:    "ceph"
+        ceph.user.name:       "compute"
+        ceph.osd.force_reuse: "true"
       default: true
 incus_ip_address: "{{ansible_cpln0['ipv4']['address']}}:8443"
 incus_name: compute
