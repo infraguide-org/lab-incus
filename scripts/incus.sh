@@ -30,3 +30,25 @@ EOF
 
 chmod 600 /etc/ceph/ceph.conf
 chmod 600 /etc/ceph/ceph.client.compute.keyring
+
+
+cat > /etc/netplan/80-external-networks.yaml <<EOF
+network:
+  version: 2
+  ethernets:
+    pblc1:
+      link-local: []
+    xtrn0:
+      link-local: []
+  bridges:
+    brxtrn0:
+      interfaces:
+        - xtrn0
+      openvswitch: {}
+    brpblc1:
+      interfaces:
+        - pblc1
+      openvswitch: {}
+EOF
+chmod 600 /etc/netplan/80-external-networks.yaml
+netplan apply

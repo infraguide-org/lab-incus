@@ -18,12 +18,43 @@ export NEEDRESTART_MODE=a
 
 apt-get update
 
-apt-get install -y \
-  crudini          \
-  make             \
-  ovn-common       \
-  skopeo           \
+apt-get install -y    \
+  ceph-common         \
+  crudini             \
+  make                \
+  ovn-common          \
+  openvswitch-common  \
+  openvswitch-switch  \
+  python3-openvswitch \
+  skopeo              \
   </dev/null
+
+cat > /etc/netplan/80-external-networks.yaml <<EOF
+network:
+  version: 2
+  ethernets:
+    pblc1:
+      link-local: []
+    xtrn0:
+      link-local: []
+  bridges:
+    brxtrn0:
+      interfaces:
+        - xtrn0
+      openvswitch: {}
+    brpblc1:
+      interfaces:
+        - pblc1
+      openvswitch: {}
+EOF
+chmod 600 /etc/netplan/80-external-networks.yaml
+netplan apply
+
+
+curl --proxy proxy.lab.nfgd.net:3128      \
+  -o /etc/apt/keyrings/ansible-zabbly.asc \
+  https://pkgs.zabbly.com/key.asc
+
 
 SYS_USER_NAME=deploy
 
@@ -32,8 +63,7 @@ mkdir -p lab-incus && \
 curl -sSL https://github.com/infraguide-org/lab-incus/archive/HEAD.tar.gz | \
 tar -xz -C lab-incus --strip-components=1
 
-ln -s ~/lab-incus/deploy/kolla-ansible openstack
-ln -s ~/lab-incus/deploy/cephadm       ceph
+ln -s ~/lab-incus/deploy/cephadm      ceph
 
 cat >> ~/.profile <<"EOF"
 ##############################################################################
@@ -43,12 +73,5 @@ if [ -z "$VIRTUAL_ENV" -a -L ~/venv/incus_deploy ]
 then
   source ~/venv/incus_deploy/bin/activate
 fi
-export ARA_HOME=$VIRTUAL_ENV/lib/python3.12/site-packages/ara
-
-##############################################################################
-# ovn
-export OVN_SB_DB=tcp:10.20.8.32:6642,tcp:10.20.8.33:6642,tcp:10.20.8.34:6642
-export OVN_NB_DB=tcp:10.20.8.32:6641,tcp:10.20.8.33:6641,tcp:10.20.8.34:6641
-EOF
 
 AS_SYS_USER
