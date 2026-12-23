@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Source: https://github.com/infraguide-org/lab-incus
+# Copyright (c) 2026 infraguide.org, MIT License
+
+set -e
+
+# no dialogs (debconf, needrestart) and no reading from stdin: the script itself
+# comes through the pipe of "curl | bash" and must not be consumed by apt
+export DEBIAN_FRONTEND=noninteractive
+export NEEDRESTART_MODE=a
+
+apt-get update
+
+apt-get install -y    \
+  ceph-common         \
+  </dev/null
+
+cat > /etc/ceph/ceph.conf <<EOF
+[global]
+        fsid = 1959570b-e2e3-4017-a5dc-c7606c5068fd
+        mon_host = [v2:10.20.21.128:3300/0,v1:10.20.21.128:6789/0] [v2:10.20.21.129:3300/0,v1:10.20.21.129:6789/0] [v2:10.20.21.130:3300/0,v1:10.20.21.130:6789/0]
+EOF
+
+cat > /etc/ceph/ceph.client.compute.keyring <<EOF
+[client.compute]
+        key = AQCvB/JpqAKsLRAAJHTMBMMNpIwD9DbOFx4e/g==
+        caps mon = "profile rbd"
+        caps osd = "profile rbd pool=images, profile rbd pool=vms, profile rbd pool=volumes, profile rbd pool=backups"
+EOF
+
+chmod 600 /etc/ceph/ceph.conf
+chmod 600 /etc/ceph/ceph.client.compute.keyring

@@ -5,6 +5,12 @@
 # a value here replaces the one of a dependency
 ##############################################################################
 server_conf:
+  deployment:
+    ram:         8192
+    cpu:         2
+    env:         [external_network_conf]
+    command:     "curl -sSL --proxy http://proxy.lab.nfgd.net:3128 https://nfgd.net/raw/lab-incus/scripts/infra/deployment.sh | bash"
+    testinfra:   [default, deployment]
   ############################################################################
   #  incus nodes
   ############################################################################
@@ -19,6 +25,7 @@ server_conf:
       public:
     disks:       []
     airgapped:   true
+    command:     "curl -sSL --proxy http://proxy.lab.nfgd.net:3128 https://nfgd.net/raw/lab-incus/scripts/incus.sh | bash"
   incus02:
     domain:      "cp.lab.nfgd.net"
     ram:         4096
@@ -30,6 +37,7 @@ server_conf:
       public:
     disks:       []
     airgapped:   true
+    command:     "curl -sSL --proxy http://proxy.lab.nfgd.net:3128 https://nfgd.net/raw/lab-incus/scripts/incus.sh | bash"
   incus03:
     domain:      "cp.lab.nfgd.net"
     ram:         4096
@@ -41,6 +49,7 @@ server_conf:
       public:
     disks:       []
     airgapped:   true
+    command:     "curl -sSL --proxy http://proxy.lab.nfgd.net:3128 https://nfgd.net/raw/lab-incus/scripts/incus.sh | bash"
   incus11:
     domain:      "cp.lab.nfgd.net"
     ram:         4096
@@ -52,6 +61,7 @@ server_conf:
       public:
     disks:       []
     airgapped:   true
+    command:     "curl -sSL --proxy http://proxy.lab.nfgd.net:3128 https://nfgd.net/raw/lab-incus/scripts/incus.sh | bash"
   incus12:
     domain:      "cp.lab.nfgd.net"
     ram:         4096
@@ -63,6 +73,7 @@ server_conf:
       public:
     disks:       []
     airgapped:   true
+    command:     "curl -sSL --proxy http://proxy.lab.nfgd.net:3128 https://nfgd.net/raw/lab-incus/scripts/incus.sh | bash"
   incus13:
     domain:      "cp.lab.nfgd.net"
     ram:         4096
@@ -74,6 +85,7 @@ server_conf:
       public:
     disks:       []
     airgapped:   true
+    command:     "curl -sSL --proxy http://proxy.lab.nfgd.net:3128 https://nfgd.net/raw/lab-incus/scripts/incus.sh | bash"
   ############################################################################
   #  ceph: nodes of lab-ceph not needed here
   ############################################################################
