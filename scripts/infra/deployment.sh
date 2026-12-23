@@ -20,41 +20,7 @@ apt-get update
 
 apt-get install -y    \
   ceph-common         \
-  crudini             \
-  make                \
-  ovn-common          \
-  openvswitch-common  \
-  openvswitch-switch  \
-  python3-openvswitch \
-  skopeo              \
   </dev/null
-
-cat > /etc/netplan/80-external-networks.yaml <<EOF
-network:
-  version: 2
-  ethernets:
-    pblc1:
-      link-local: []
-    xtrn0:
-      link-local: []
-  bridges:
-    brxtrn0:
-      interfaces:
-        - xtrn0
-      openvswitch: {}
-    brpblc1:
-      interfaces:
-        - pblc1
-      openvswitch: {}
-EOF
-chmod 600 /etc/netplan/80-external-networks.yaml
-netplan apply
-
-
-curl --proxy proxy.lab.nfgd.net:3128      \
-  -o /etc/apt/keyrings/ansible-zabbly.asc \
-  https://pkgs.zabbly.com/key.asc
-
 
 SYS_USER_NAME=deploy
 
