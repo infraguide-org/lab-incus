@@ -1,29 +1,29 @@
 ---
-# #
-# # NOTE: to install the incus repo, we have to download the repo key
-# #       to do this we are using proxy, the rest works without it.
-# #
-# - hosts: incus_servers
-#   gather_facts: true
-#   environment:
-#     https_proxy: http://proxy.lab.nfgd.net:3128
-#     http_proxy:  http://proxy.lab.nfgd.net:3128
-#     no_proxy:    localhost,127.0.0.1,.lab.nfgd.net
-#   vars:
-#      incus_release: stable
-#   tasks:
-#   tasks:
-#     - ansible.builtin.include_role:
-#         name: incus
-#         tasks_from: repo_deb
+#
+# NOTE: to install the incus repo, we have to download the repo key
+#       to do this we are using proxy, the rest works without it.
+#
+- hosts: incus_servers
+  gather_facts: true
+  environment:
+    https_proxy: http://proxy.lab.nfgd.net:3128
+    http_proxy:  http://proxy.lab.nfgd.net:3128
+    no_proxy:    localhost,127.0.0.1,.lab.nfgd.net
+  vars:
+     incus_release: stable
+  tasks:
+  tasks:
+    - ansible.builtin.include_role:
+        name: incus
+        tasks_from: repo_deb
 #
 # Deployment
 #
 - hosts: all
   gather_facts: true
   roles:
-    # - role: system_settings
-    # - role: ovn
+    - role: system_settings
+    - role: ovn
     - role: incus
       vars:
         incus_install_deb:
