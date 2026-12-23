@@ -13,6 +13,9 @@ apt-get update
 
 apt-get install -y    \
   ceph-common         \
+  openvswitch-common  \
+  openvswitch-switch  \
+  python3-openvswitch \
   </dev/null
 
 cat > /etc/ceph/ceph.conf <<EOF
